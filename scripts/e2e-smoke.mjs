@@ -278,6 +278,8 @@ try {
   check('模拟完成七天后首页统计70/70', completedMetric === '70/70题', completedMetric);
   await goHash('#/final', '.final-page');
   check('七天后解锁两张原卷卡与PDF链接', await evaluate(`document.querySelectorAll('.paper-card').length === 2 && document.querySelectorAll('a[href="papers/gaoshu-A.pdf"]').length >= 1 && document.querySelectorAll('a[href="papers/gaoshu-B.pdf"]').length >= 1`));
+  // Over the live HTTPS site these two thumbnails may arrive after the route renders.
+  await waitFor(`Array.from(document.querySelectorAll('.paper-thumb')).length === 2 && Array.from(document.querySelectorAll('.paper-thumb')).every(img => img.complete && img.naturalWidth > 0)`, 20000);
   check('原卷缩略图加载成功', await evaluate(`Array.from(document.querySelectorAll('.paper-thumb')).every(img => img.complete && img.naturalWidth > 0)`));
   await screenshot('12-final-unlocked', true);
   await setViewport(390, 844, true);
