@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#13213a">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="一个星期速刷江理高数：7天、70道原创变式、每天45–60分钟。手机优先、可离线使用的江西理工大学高数（一）第一学期训练计划。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="高数一周">
+  <title>一个星期速刷江理高数 · 7天训练计划</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./vendor/katex/katex.min.js"></script>
+  <script defer src="./data/questions.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/home" aria-label="一个星期速刷江理高数，返回学习计划">
+        <span class="brand-mark" aria-hidden="true">7</span>
+        <span class="brand-copy">
+          <strong>高数一周</strong>
+          <small>JXUST · MATH SPRINT</small>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="主要导航">
+        <a href="#/home" data-nav="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h6.5v5H4zm9.5 0H20v5h-6.5zM4 13.5h6.5v5H4zm9.5 0H20v5h-6.5z"/></svg>
+          学习计划
+        </a>
+        <a href="#/review" data-nav="review">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9.5L19 7v13H6z"/><path d="M9 11.5h7M9 15h5"/></svg>
+          错题本
+          <span class="nav-badge" data-badge="review" hidden>0</span>
+        </a>
+        <a href="#/final" data-nav="final">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4v16M6.5 4c3-1.6 6 1.6 9 0l2.5 1v7l-2.5-1c-3 1.6-6-1.6-9 0"/></svg>
+          结业体验
+          <span class="lock-mini" data-lock-mini aria-hidden="true">锁</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="view" class="view-shell" aria-live="off">
+      <section class="boot-screen" aria-label="正在加载">
+        <span class="boot-mark">7</span>
+        <p>正在整理七天题单…</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>进度仅保存在当前设备，不上传、不需登录。</span>
+    <button class="text-button" id="resetProgress" type="button">清空本机进度</button>
+  </footer>
+
+  <nav class="dock" aria-label="手机端主要导航">
+    <a href="#/home" data-nav="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h6.5v5H4zm9.5 0H20v5h-6.5zM4 13.5h6.5v5H4zm9.5 0H20v5h-6.5z"/></svg>
+      <span>计划</span>
+    </a>
+    <a href="#/review" data-nav="review">
+      <span class="dock-icon-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9.5L19 7v13H6z"/><path d="M9 11.5h7M9 15h5"/></svg>
+        <span class="nav-badge" data-badge="review" hidden>0</span>
+      </span>
+      <span>错题本</span>
+    </a>
+    <a href="#/final" data-nav="final">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4v16M6.5 4c3-1.6 6 1.6 9 0l2.5 1v7l-2.5-1c-3 1.6-6-1.6-9 0"/></svg>
+      <span>结业体验</span>
+    </a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="confirmReset" class="confirm-dialog" aria-labelledby="resetTitle">
+    <div class="dialog-card">
+      <span class="dialog-kicker">重新出发</span>
+      <h2 id="resetTitle">清空这七天的学习记录？</h2>
+      <p>所有作答、草稿、自评和错题本都会从这台设备删除，无法恢复。题目和原卷不受影响。</p>
+      <div class="dialog-actions">
+        <button class="button ghost" id="cancelReset" type="button">先留着</button>
+        <button class="button danger" id="confirmResetBtn" type="button">确认清空</button>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript-card">需要开启 JavaScript 才能显示题目和运行离线学习计划。</div>
+  </noscript>
+</body>
+</html>

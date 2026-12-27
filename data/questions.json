@@ -1,0 +1,1138 @@
+{
+  "meta": {
+    "title": "一个星期速刷江理高数",
+    "subtitle": "7天 · 70题 · 每天45–60分钟",
+    "version": "1.0.0",
+    "sourceNote": "题型规律参考江西理工大学公开的高等数学（一）第一学期期终 A/B 卷；训练题为原创变式，原卷仅作结课体验。"
+  },
+  "days": [
+    {
+      "day": 1,
+      "title": "极限与连续",
+      "kicker": "先站稳，再起跑",
+      "glyph": "∞",
+      "tone": "blue",
+      "intro": "无穷小、间断点与两类重要极限，是后面所有计算的入口。",
+      "points": [
+        "无穷小的阶",
+        "间断点分类",
+        "有理化与等价无穷小",
+        "分段函数连续性"
+      ]
+    },
+    {
+      "day": 2,
+      "title": "导数与微分",
+      "kicker": "把定义用顺手",
+      "glyph": "d/dx",
+      "tone": "orange",
+      "intro": "从定义、隐函数到高阶导数，练的是“先看结构，再动笔”。",
+      "points": [
+        "导数定义",
+        "复合与隐函数求导",
+        "参数方程二阶导",
+        "高阶导数与微分"
+      ]
+    },
+    {
+      "day": 3,
+      "title": "导数的应用",
+      "kicker": "让单调性替你说话",
+      "glyph": "↗",
+      "tone": "green",
+      "intro": "极值、拐点、渐近线和最优化，最后都落在导数的符号上。",
+      "points": [
+        "二阶导数判别",
+        "极值与拐点",
+        "斜渐近线",
+        "最优化应用题"
+      ]
+    },
+    {
+      "day": 4,
+      "title": "不定积分",
+      "kicker": "凑、换、分部",
+      "glyph": "∫",
+      "tone": "purple",
+      "intro": "从今天起收起提示。先辨认被积函数的结构，再决定换元还是分部。",
+      "points": [
+        "原函数与导数互逆",
+        "第一类换元",
+        "分部积分",
+        "有理式与根式"
+      ]
+    },
+    {
+      "day": 5,
+      "title": "定积分与应用",
+      "kicker": "积出来的几何量",
+      "glyph": "S",
+      "tone": "red",
+      "intro": "对称性、周期性与区间变换是加速器；面积与旋转体是必拿的大题。",
+      "points": [
+        "对称区间积分",
+        "周期与变限积分",
+        "反常积分",
+        "面积与旋转体体积"
+      ]
+    },
+    {
+      "day": 6,
+      "title": "微分方程与几何应用",
+      "kicker": "从变化率还原曲线",
+      "glyph": "y′",
+      "tone": "teal",
+      "intro": "分离变量、一阶线性、积分因子，再把几何条件翻译成初值。",
+      "points": [
+        "阶与次数",
+        "可分离变量方程",
+        "一阶线性方程",
+        "绕坐标轴旋转的体积"
+      ]
+    },
+    {
+      "day": 7,
+      "title": "综合实战",
+      "kicker": "把七天的招式连起来",
+      "glyph": "7",
+      "tone": "gold",
+      "intro": "最后一天不再分模块。三选三填三计算一大题，按考场节奏独立完成。",
+      "points": [
+        "极限与连续",
+        "导数与法线",
+        "不定积分与分部",
+        "一阶线性方程",
+        "面积与旋转体"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "d1q1",
+      "day": 1,
+      "type": "choice",
+      "topic": "无穷小的阶",
+      "difficulty": 2,
+      "minutes": 2,
+      "stem": "当 $x\\to 0$ 时，$f(x)=e^{x^2}-1-x^2$ 是关于 $x$ 的（　）阶无穷小。",
+      "options": [
+        "$1$",
+        "$2$",
+        "$3$",
+        "$4$"
+      ],
+      "answer": 3,
+      "hint": {
+        "knowledge": "泰勒展开到首个不抵消的非零项，阶数看最低次幂。",
+        "formula": "$e^u=1+u+\\dfrac{u^2}{2}+o(u^2)$"
+      }
+    },
+    {
+      "id": "d1q2",
+      "day": 1,
+      "type": "choice",
+      "topic": "间断点的类型",
+      "difficulty": 1,
+      "minutes": 2,
+      "stem": "点 $x=1$ 是函数 $f(x)=\\dfrac{x^2-1}{x^2-3x+2}$ 的（　）。",
+      "options": [
+        "连续点",
+        "可去间断点",
+        "跳跃间断点",
+        "无穷间断点"
+      ],
+      "answer": 1,
+      "hint": {
+        "knowledge": "先把分子、分母因式分解，再看约去零因子后的极限。",
+        "formula": "$x^2-1=(x-1)(x+1)$，$x^2-3x+2=(x-1)(x-2)$"
+      }
+    },
+    {
+      "id": "d1q3",
+      "day": 1,
+      "type": "choice",
+      "topic": "有界函数乘无穷小",
+      "difficulty": 1,
+      "minutes": 2,
+      "stem": "$\\displaystyle\\lim_{x\\to0}x\\sin\\dfrac1x\\cos\\dfrac1x=$（　）。",
+      "options": [
+        "$0$",
+        "$\\dfrac12$",
+        "$1$",
+        "不存在"
+      ],
+      "answer": 0,
+      "hint": {
+        "knowledge": "先整理三角部分，判断它是否有界，再用“无穷小 × 有界量”。",
+        "formula": "$\\left|\\sin\\dfrac1x\\cos\\dfrac1x\\right|\\le 1$"
+      }
+    },
+    {
+      "id": "d1q4",
+      "day": 1,
+      "type": "fill",
+      "topic": "无穷远处的极限",
+      "difficulty": 2,
+      "minutes": 3,
+      "stem": "$\\displaystyle\\lim_{x\\to\\infty}\\frac{5x^2-1}{2x+3}\\sin\\frac4x=$____。",
+      "accept": [
+        "10"
+      ],
+      "hint": {
+        "knowledge": "无穷远处用等价无穷小；分式部分抓最高次项。",
+        "formula": "$\\sin\\dfrac4x\\sim\\dfrac4x$，$\\dfrac{5x^2-1}{2x+3}\\sim\\dfrac52x$"
+      }
+    },
+    {
+      "id": "d1q5",
+      "day": 1,
+      "type": "fill",
+      "topic": "等价无穷小",
+      "difficulty": 2,
+      "minutes": 3,
+      "stem": "$\\displaystyle\\lim_{x\\to0}\\frac{1-\\cos4x}{x\\sin x}=$____。",
+      "accept": [
+        "8"
+      ],
+      "hint": {
+        "knowledge": "把分子、分母分别换成等价无穷小。",
+        "formula": "$1-\\cos u\\sim\\dfrac{u^2}{2}$，$\\sin x\\sim x$"
+      }
+    },
+    {
+      "id": "d1q6",
+      "day": 1,
+      "type": "fill",
+      "topic": "重要极限",
+      "difficulty": 1,
+      "minutes": 3,
+      "stem": "$\\displaystyle\\lim_{x\\to0}\\frac{\\ln(1+3x)}{\\sin2x}=$____。",
+      "accept": [
+        "3/2",
+        "1.5"
+      ],
+      "hint": {
+        "knowledge": "对数与正弦各自等价替换，再约去 $x$。",
+        "formula": "$\\ln(1+u)\\sim u$，$\\sin u\\sim u\\quad(u\\to0)$"
+      }
+    },
+    {
+      "id": "d1q7",
+      "day": 1,
+      "type": "calc",
+      "topic": "幂指函数的极限",
+      "difficulty": 2,
+      "minutes": 6,
+      "stem": "求极限：$\\displaystyle\\lim_{x\\to0}\\left(1+\\sin2x\\right)^{\\frac1x}$。",
+      "hint": {
+        "knowledge": "这是 $1^\\infty$ 型。先取对数，把指数上的 $1/x$ 放下来。",
+        "formula": "$\\lim_{u\\to0}\\dfrac{\\ln(1+u)}u=1$"
+      }
+    },
+    {
+      "id": "d1q8",
+      "day": 1,
+      "type": "calc",
+      "topic": "根式极限",
+      "difficulty": 2,
+      "minutes": 6,
+      "stem": "求极限：$\\displaystyle\\lim_{x\\to+\\infty}\\left(\\sqrt{x^2+3x}-x\\right)$。",
+      "hint": {
+        "knowledge": "出现“根号减一次式”，先有理化（分子有理化）。",
+        "formula": "$a-b=\\dfrac{a^2-b^2}{a+b}$"
+      }
+    },
+    {
+      "id": "d1q9",
+      "day": 1,
+      "type": "calc",
+      "topic": "泰勒与等价无穷小",
+      "difficulty": 3,
+      "minutes": 6,
+      "stem": "求极限：$\\displaystyle\\lim_{x\\to0}\\frac{\\tan x-\\sin x}{x^3}$。",
+      "hint": {
+        "knowledge": "提取 $\\tan x$，把剩余部分化成熟知的等价无穷小。",
+        "formula": "$\\tan x-\\sin x=\\tan x\\,(1-\\cos x)$"
+      }
+    },
+    {
+      "id": "d1q10",
+      "day": 1,
+      "type": "solution",
+      "topic": "分段函数连续性",
+      "difficulty": 2,
+      "minutes": 12,
+      "stem": "设函数\n$f(x)=\\begin{cases}\n\\dfrac{\\sin2x}{x},&x<0,\\\\[4pt]\na,&x=0,\\\\[4pt]\n\\dfrac{\\sqrt{x+16}-4}{bx},&x>0\n\\end{cases}$\n在 $x=0$ 处连续，其中 $b\\ne0$。求常数 $a,b$。",
+      "hint": {
+        "knowledge": "连续的充要条件：左极限、右极限、函数值三者相等。",
+        "formula": "$\\lim_{x\\to0}\\dfrac{\\sin kx}{x}=k$；$\\sqrt{x+16}-4=\\dfrac{x}{\\sqrt{x+16}+4}$"
+      }
+    },
+    {
+      "id": "d2q1",
+      "day": 2,
+      "type": "choice",
+      "topic": "导数的定义",
+      "difficulty": 2,
+      "minutes": 2,
+      "stem": "设 $f(x)$ 在 $x=a$ 处可导，则 $\\displaystyle\\lim_{h\\to0}\\frac{f(a+2h)-f(a-h)}h=$（　）。",
+      "options": [
+        "$f'(a)$",
+        "$2f'(a)$",
+        "$3f'(a)$",
+        "$4f'(a)$"
+      ],
+      "answer": 2,
+      "hint": {
+        "knowledge": "把分子拆成两个增量，配成导数的定义式；两项的增量之和为 $3h$。",
+        "formula": "$f'(a)=\\lim_{\\Delta x\\to0}\\dfrac{f(a+\\Delta x)-f(a)}{\\Delta x}$"
+      }
+    },
+    {
+      "id": "d2q2",
+      "day": 2,
+      "type": "choice",
+      "topic": "导数与奇偶性",
+      "difficulty": 2,
+      "minutes": 2,
+      "stem": "设 $f(x)$ 是定义在 $\\mathbb R$ 上的可导奇函数，则 $f'(x)$ 是（　）。",
+      "options": [
+        "奇函数",
+        "偶函数",
+        "周期函数",
+        "既非奇函数也非偶函数"
+      ],
+      "answer": 1,
+      "hint": {
+        "knowledge": "对恒等式 $f(-x)=-f(x)$ 两边同时求导，注意左边是复合函数。",
+        "formula": "$\\bigl(f(-x)\\bigr)'=-f'(-x)$"
+      }
+    },
+    {
+      "id": "d2q3",
+      "day": 2,
+      "type": "choice",
+      "topic": "切线的斜率",
+      "difficulty": 1,
+      "minutes": 2,
+      "stem": "曲线 $y=x^2e^x$ 在点 $(1,e)$ 处的切线斜率为（　）。",
+      "options": [
+        "$e$",
+        "$2e$",
+        "$3e$",
+        "$4e$"
+      ],
+      "answer": 2,
+      "hint": {
+        "knowledge": "切线的斜率就是该点导数；用乘法法则。",
+        "formula": "$(uv)'=u'v+uv'$"
+      }
+    },
+    {
+      "id": "d2q4",
+      "day": 2,
+      "type": "fill",
+      "topic": "函数的微分",
+      "difficulty": 2,
+      "minutes": 3,
+      "stem": "设 $y=\\ln(1+e^{2x})$，则 $\\left.dy\\right|_{x=0}=$____（填写含 $dx$ 的结果）。",
+      "accept": [
+        "dx"
+      ],
+      "hint": {
+        "knowledge": "先求 $y'(x)$，再代入 $dy=y'(x)\\,dx$。",
+        "formula": "$(\\ln u)'=\\dfrac{u'}{u}$，$(e^{2x})'=2e^{2x}$"
+      }
+    },
+    {
+      "id": "d2q5",
+      "day": 2,
+      "type": "fill",
+      "topic": "有理函数的高阶导数",
+      "difficulty": 3,
+      "minutes": 3,
+      "stem": "设 $y=\\dfrac{1}{x-2}$，则 $y^{(6)}(3)=$____。",
+      "accept": [
+        "720"
+      ],
+      "hint": {
+        "knowledge": "把函数写成 $(x-2)^{-1}$，利用 $1/x$ 的 $n$ 阶导数公式再平移。",
+        "formula": "$\\left(\\dfrac1x\\right)^{(n)}=\\dfrac{(-1)^nn!}{x^{n+1}}$"
+      }
+    },
+    {
+      "id": "d2q6",
+      "day": 2,
+      "type": "fill",
+      "topic": "隐函数求导",
+      "difficulty": 2,
+      "minutes": 3,
+      "stem": "设 $y=y(x)$ 由方程 $x^2+xy+y^2=3$ 确定，则 $\\left.y'\\right|_{x=y=1}=$____。",
+      "accept": [
+        "-1"
+      ],
+      "hint": {
+        "knowledge": "方程两边对 $x$ 求导，把 $y$ 看作 $x$ 的函数，最后代入 $x=y=1$。",
+        "formula": "$(xy)'=y+xy'$，$(y^2)'=2yy'$"
+      }
+    },
+    {
+      "id": "d2q7",
+      "day": 2,
+      "type": "calc",
+      "topic": "参数方程的二阶导数",
+      "difficulty": 3,
+      "minutes": 6,
+      "stem": "设 $\\begin{cases}x=e^{2t},\\\\ y=te^{2t},\\end{cases}$ 求 $\\dfrac{d^2y}{dx^2}$。",
+      "hint": {
+        "knowledge": "参数方程一阶导数是 $y'_t/x'_t$；二阶导要对 $t$ 求导后再除以 $x'_t$。",
+        "formula": "$\\dfrac{dy}{dx}=\\dfrac{y'_t}{x'_t}$，$\\dfrac{d^2y}{dx^2}=\\dfrac{(y'_x)'_t}{x'_t}$"
+      }
+    },
+    {
+      "id": "d2q8",
+      "day": 2,
+      "type": "calc",
+      "topic": "隐函数与切线",
+      "difficulty": 2,
+      "minutes": 6,
+      "stem": "已知曲线 $x^3+y^3=2xy$ 经过点 $(1,1)$，求该曲线在点 $(1,1)$ 处的切线方程。",
+      "hint": {
+        "knowledge": "先隐式求导得到该点斜率，再用点斜式写切线。",
+        "formula": "$(x^3)'=3x^2$，$(y^3)'=3y^2y'$，$(2xy)'=2y+2xy'$"
+      }
+    },
+    {
+      "id": "d2q9",
+      "day": 2,
+      "type": "calc",
+      "topic": "对数求导法",
+      "difficulty": 2,
+      "minutes": 6,
+      "stem": "设 $y=x^x\\ (x>0)$，求 $y'$。",
+      "hint": {
+        "knowledge": "底数和指数都含 $x$：先取自然对数，再两边对 $x$ 求导。",
+        "formula": "$\\ln y=x\\ln x$，$(\\ln y)'=\\dfrac{y'}y$"
+      }
+    },
+    {
+      "id": "d2q10",
+      "day": 2,
+      "type": "solution",
+      "topic": "分段函数的可导性",
+      "difficulty": 3,
+      "minutes": 12,
+      "stem": "设\n$f(x)=\\begin{cases}\nx^2\\sin\\dfrac1x,&x\\ne0,\\\\[4pt]\n0,&x=0.\n\\end{cases}$\n（1）证明 $f(x)$ 在 $x=0$ 处可导，并求 $f'(0)$；\n（2）讨论导函数 $f'(x)$ 在 $x=0$ 处是否连续。",
+      "hint": {
+        "knowledge": "在分段点处判断可导，应回到导数定义；讨论导函数连续性时，要写出 $x\\ne0$ 时的 $f'(x)$ 再取极限。",
+        "formula": "$f'(0)=\\lim_{h\\to0}\\dfrac{f(h)-f(0)}{h}$"
+      }
+    },
+    {
+      "id": "d3q1",
+      "day": 3,
+      "type": "choice",
+      "topic": "二阶导数判别法",
+      "difficulty": 2,
+      "minutes": 2,
+      "stem": "设 $f(x)$ 在 $x=0$ 附近二阶可导，且 $\\displaystyle\\lim_{x\\to0}\\frac{f'(x)}x=2$，则 $x=0$（　）。",
+      "options": [
+        "一定是极大值点",
+        "一定是极小值点",
+        "一定是拐点",
+        "以上结论都不对"
+      ],
+      "answer": 1,
+      "hint": {
+        "knowledge": "由极限先读出 $f'(0)$ 与 $f''(0)$ 的符号，再用二阶导数判别法。",
+        "formula": "$f''(0)>0\\Rightarrow$ 曲线在该点附近开口向上"
+      }
+    },
+    {
+      "id": "d3q2",
+      "day": 3,
+      "type": "choice",
+      "topic": "曲线的拐点",
+      "difficulty": 2,
+      "minutes": 2,
+      "stem": "曲线 $y=xe^{-x}$ 的拐点是（　）。",
+      "options": [
+        "$(1,e^{-1})$",
+        "$(2,2e^{-2})$",
+        "$(0,0)$",
+        "$(2,-2e^{-2})$"
+      ],
+      "answer": 1,
+      "hint": {
+        "knowledge": "拐点看二阶导数变号处；先求 $y''$，再把横坐标代回原函数求纵坐标。",
+        "formula": "$(e^{-x})'=-e^{-x}$，$(uv)'=u'v+uv'$"
+      }
+    },
+    {
+      "id": "d3q3",
+      "day": 3,
+      "type": "choice",
+      "topic": "斜渐近线",
+      "difficulty": 2,
+      "minutes": 2,
+      "stem": "曲线 $y=\\dfrac{2x^2+1}{x-1}$ 的斜渐近线为（　）。",
+      "options": [
+        "$y=2x-2$",
+        "$y=2x$",
+        "$y=2x+2$",
+        "$y=2x+4$"
+      ],
+      "answer": 2,
+      "hint": {
+        "knowledge": "分子次数比分母高一次：做多项式除法，商就是斜渐近线。",
+        "formula": "$\\dfrac{2x^2+1}{x-1}=2x+2+\\dfrac3{x-1}$"
+      }
+    },
+    {
+      "id": "d3q4",
+      "day": 3,
+      "type": "fill",
+      "topic": "导数符号与极值点",
+      "difficulty": 2,
+      "minutes": 3,
+      "stem": "设 $F(x)=\\displaystyle\\int_0^x(t+1)(t-3)e^{-t}\\,dt$，则 $F(x)$ 的极大值点、极小值点依次为____。",
+      "accept": [
+        "-1,3",
+        "(-1,3)",
+        "x=-1,x=3"
+      ],
+      "hint": {
+        "knowledge": "先由变限积分求导得 $F'(x)$；指数因子恒正，只看二次因子的符号变化。",
+        "formula": "$F'(x)=(x+1)(x-3)e^{-x}$"
+      }
+    },
+    {
+      "id": "d3q5",
+      "day": 3,
+      "type": "fill",
+      "topic": "水平渐近线",
+      "difficulty": 1,
+      "minutes": 3,
+      "stem": "曲线 $f(x)=\\dfrac{\\sin3x}{x}$ 的水平渐近线为____。",
+      "accept": [
+        "y=0",
+        "0"
+      ],
+      "hint": {
+        "knowledge": "水平渐近线看 $x\\to\\pm\\infty$ 时函数值的极限；有界量乘无穷小。",
+        "formula": "$\\lim_{x\\to\\infty}\\dfrac{\\sin3x}{x}=0$"
+      }
+    },
+    {
+      "id": "d3q6",
+      "day": 3,
+      "type": "fill",
+      "topic": "拐点的横坐标",
+      "difficulty": 2,
+      "minutes": 3,
+      "stem": "曲线 $y=x^3-3x^2+1$ 的拐点横坐标为 $x=$____。",
+      "accept": [
+        "1"
+      ],
+      "hint": {
+        "knowledge": "二阶导数为零或不存在，并且左右两侧二阶导数变号，才对应拐点。",
+        "formula": "$y''=6x-6$"
+      }
+    },
+    {
+      "id": "d3q7",
+      "day": 3,
+      "type": "calc",
+      "topic": "三次函数的单调性与极值",
+      "difficulty": 2,
+      "minutes": 6,
+      "stem": "求函数 $f(x)=x^3-3x^2-9x+5$ 的单调区间与极值。",
+      "hint": {
+        "knowledge": "先求导并因式分解，列表判断导数在各个区间的符号。",
+        "formula": "$f'(x)=3x^2-6x-9=3(x+1)(x-3)$"
+      }
+    },
+    {
+      "id": "d3q8",
+      "day": 3,
+      "type": "calc",
+      "topic": "凹凸区间与拐点",
+      "difficulty": 3,
+      "minutes": 6,
+      "stem": "求曲线 $y=x^4-2x^3+1$ 的凹凸区间与拐点。",
+      "hint": {
+        "knowledge": "凹凸性看 $y''$ 的符号；$y''$ 变号的零点才可能是拐点。",
+        "formula": "$y'=4x^3-6x^2$，$y''=12x^2-12x$"
+      }
+    },
+    {
+      "id": "d3q9",
+      "day": 3,
+      "type": "calc",
+      "topic": "全部渐近线",
+      "difficulty": 3,
+      "minutes": 6,
+      "stem": "求曲线 $y=\\dfrac{x^3+1}{x^2-x}$ 的所有渐近线。",
+      "hint": {
+        "knowledge": "分别检查：分母为零处的铅直渐近线，$x\\to\\infty$ 时的斜／水平渐近线。",
+        "formula": "$x^3+1=(x+1)(x^2-x+1)$；比较分子与分母的最高次数"
+      }
+    },
+    {
+      "id": "d3q10",
+      "day": 3,
+      "type": "solution",
+      "topic": "最优化应用题",
+      "difficulty": 2,
+      "minutes": 12,
+      "stem": "要制造一个容积为 $32\\,\\mathrm{m^3}$ 的无盖长方体箱子，底面为正方形。问底面边长与高各为多少时用料最省？并求最少用料面积。",
+      "hint": {
+        "knowledge": "设底面边长为 $x$，用容积条件消去高，写出表面积目标函数及其定义域。",
+        "formula": "$S=x^2+4xh$，$x^2h=32$，$x>0$"
+      }
+    },
+    {
+      "id": "d4q1",
+      "day": 4,
+      "type": "choice",
+      "topic": "换元积分公式",
+      "difficulty": 1,
+      "minutes": 2,
+      "stem": "若 $\\displaystyle\\int f(x)\\,dx=F(x)+C$，则 $\\displaystyle\\int f(2x+1)\\,dx=$（　）。",
+      "options": [
+        "$2F(2x+1)+C$",
+        "$\\dfrac12F(2x+1)+C$",
+        "$F(2x+1)+C$",
+        "$\\dfrac12F\\left(\\dfrac{x-1}{2}\\right)+C$"
+      ],
+      "answer": 1,
+      "hint": null
+    },
+    {
+      "id": "d4q2",
+      "day": 4,
+      "type": "choice",
+      "topic": "根式换元",
+      "difficulty": 2,
+      "minutes": 2,
+      "stem": "$\\displaystyle\\int\\frac{\\cos\\sqrt{x}}{\\sqrt{x}}\\,dx=$（　）。",
+      "options": [
+        "$2\\sin\\sqrt{x}+C$",
+        "$\\sin\\sqrt{x}+C$",
+        "$2\\cos\\sqrt{x}+C$",
+        "$\\dfrac12\\sin\\sqrt{x}+C$"
+      ],
+      "answer": 0,
+      "hint": null
+    },
+    {
+      "id": "d4q3",
+      "day": 4,
+      "type": "choice",
+      "topic": "原函数与导数",
+      "difficulty": 1,
+      "minutes": 2,
+      "stem": "设 $\\displaystyle\\int f(x)\\,dx=x^2\\sin x+C$，则 $f(x)=$（　）。",
+      "options": [
+        "$2x\\sin x+x^2\\cos x$",
+        "$2x\\cos x-x^2\\sin x$",
+        "$x^2\\sin x$",
+        "$2x\\sin x-x^2\\cos x$"
+      ],
+      "answer": 0,
+      "hint": null
+    },
+    {
+      "id": "d4q4",
+      "day": 4,
+      "type": "fill",
+      "topic": "积分关系求函数值",
+      "difficulty": 2,
+      "minutes": 3,
+      "stem": "设 $\\displaystyle\\int x f(x)\\,dx=x^2\\sin x+C$，则 $f\\!\\left(\\dfrac{\\pi}{2}\\right)=$____。",
+      "accept": [
+        "2"
+      ],
+      "hint": null
+    },
+    {
+      "id": "d4q5",
+      "day": 4,
+      "type": "fill",
+      "topic": "由原函数求增量",
+      "difficulty": 1,
+      "minutes": 3,
+      "stem": "已知 $F(x)$ 是 $f(x)$ 的一个原函数，且 $F(x)=\\ln(1+x^2)+C$。若 $F(0)=1$，则 $F(1)=$____。",
+      "accept": [
+        "1+ln2",
+        "ln2+1",
+        "1+ln(2)",
+        "1+ln2"
+      ],
+      "hint": null
+    },
+    {
+      "id": "d4q6",
+      "day": 4,
+      "type": "fill",
+      "topic": "由积分求真数值",
+      "difficulty": 2,
+      "minutes": 3,
+      "stem": "设 $\\displaystyle\\int f(x)\\,dx=F(x)+C$，其中 $F(x)=\\dfrac{2x}{1+x^2}$，则 $f(2)=$____。",
+      "accept": [
+        "-6/25",
+        "-0.24"
+      ],
+      "hint": null
+    },
+    {
+      "id": "d4q7",
+      "day": 4,
+      "type": "calc",
+      "topic": "三角积分的拆项",
+      "difficulty": 2,
+      "minutes": 6,
+      "stem": "求不定积分：$\\displaystyle\\int \\sin^4x\\cos^3x\\,dx$。",
+      "hint": null
+    },
+    {
+      "id": "d4q8",
+      "day": 4,
+      "type": "calc",
+      "topic": "分部积分法",
+      "difficulty": 2,
+      "minutes": 6,
+      "stem": "求不定积分：$\\displaystyle\\int x\\ln x\\,dx\\quad(x>0)$。",
+      "hint": null
+    },
+    {
+      "id": "d4q9",
+      "day": 4,
+      "type": "calc",
+      "topic": "配方与反正切",
+      "difficulty": 2,
+      "minutes": 6,
+      "stem": "求不定积分：$\\displaystyle\\int\\frac{1}{x^2+4x+5}\\,dx$。",
+      "hint": null
+    },
+    {
+      "id": "d4q10",
+      "day": 4,
+      "type": "solution",
+      "topic": "根式代换与有理式积分",
+      "difficulty": 3,
+      "minutes": 12,
+      "stem": "求不定积分：$\\displaystyle\\int\\frac{\\sqrt{x}}{1+\\sqrt{x}}\\,dx$。",
+      "hint": null
+    },
+    {
+      "id": "d5q1",
+      "day": 5,
+      "type": "choice",
+      "topic": "定积分的周期性质",
+      "difficulty": 2,
+      "minutes": 2,
+      "stem": "设 $f(x)$ 连续且以 $T$ 为周期，则下列定积分的值必定与实数 $a$ 无关的是（　）。",
+      "options": [
+        "$\\displaystyle\\int_0^a f(x)\\,dx$",
+        "$\\displaystyle\\int_a^{a+T} f(x)\\,dx$",
+        "$\\displaystyle\\int_a^{2a} f(x)\\,dx$",
+        "$\\displaystyle\\int_a^{a^2} f(x)\\,dx$"
+      ],
+      "answer": 1,
+      "hint": null
+    },
+    {
+      "id": "d5q2",
+      "day": 5,
+      "type": "choice",
+      "topic": "反常积分的敛散性",
+      "difficulty": 2,
+      "minutes": 2,
+      "stem": "下列反常积分中收敛的是（　）。",
+      "options": [
+        "$\\displaystyle\\int_1^{+\\infty}\\frac{dx}{x}$",
+        "$\\displaystyle\\int_1^{+\\infty}\\frac{dx}{\\sqrt{x}}$",
+        "$\\displaystyle\\int_1^{+\\infty}\\frac{dx}{x^{3/2}}$",
+        "$\\displaystyle\\int_0^1\\frac{dx}{x}$"
+      ],
+      "answer": 2,
+      "hint": null
+    },
+    {
+      "id": "d5q3",
+      "day": 5,
+      "type": "choice",
+      "topic": "变限积分求导",
+      "difficulty": 2,
+      "minutes": 2,
+      "stem": "设 $F(x)=\\displaystyle\\int_x^{x^2}e^t\\,dt$，则 $F'(x)=$（　）。",
+      "options": [
+        "$2xe^{x^2}-e^x$",
+        "$e^{x^2}-e^x$",
+        "$2xe^{x^2}+e^x$",
+        "$e^{2x}-e^x$"
+      ],
+      "answer": 0,
+      "hint": null
+    },
+    {
+      "id": "d5q4",
+      "day": 5,
+      "type": "fill",
+      "topic": "对称区间与几何面积",
+      "difficulty": 3,
+      "minutes": 3,
+      "stem": "$\\displaystyle\\int_{-2}^{2}\\left(\\frac{x^3\\cos x}{4+x^2}+3\\sqrt{4-x^2}\\right)dx=$____。",
+      "accept": [
+        "6pi",
+        "6π",
+        "6*pi",
+        "6*π"
+      ],
+      "hint": null
+    },
+    {
+      "id": "d5q5",
+      "day": 5,
+      "type": "fill",
+      "topic": "积分方程",
+      "difficulty": 3,
+      "minutes": 3,
+      "stem": "设 $f(x)=2x+\\dfrac{x^2}{3}\\displaystyle\\int_0^1f(t)\\,dt$，则 $\\displaystyle\\int_0^1f(x)\\,dx=$____。",
+      "accept": [
+        "9/8",
+        "1.125"
+      ],
+      "hint": null
+    },
+    {
+      "id": "d5q6",
+      "day": 5,
+      "type": "fill",
+      "topic": "定积分的换元",
+      "difficulty": 2,
+      "minutes": 3,
+      "stem": "$\\displaystyle\\int_0^{\\pi/2}\\sin^3x\\,dx=$____。",
+      "accept": [
+        "2/3"
+      ],
+      "hint": null
+    },
+    {
+      "id": "d5q7",
+      "day": 5,
+      "type": "calc",
+      "topic": "含绝对值的定积分",
+      "difficulty": 3,
+      "minutes": 6,
+      "stem": "求定积分：$\\displaystyle\\int_0^{\\pi/2}\\sqrt{1+\\sin2x}\\,dx$。",
+      "hint": null
+    },
+    {
+      "id": "d5q8",
+      "day": 5,
+      "type": "calc",
+      "topic": "根式代换求定积分",
+      "difficulty": 3,
+      "minutes": 6,
+      "stem": "求定积分：$\\displaystyle\\int_0^1x^3\\sqrt{1-x^2}\\,dx$。",
+      "hint": null
+    },
+    {
+      "id": "d5q9",
+      "day": 5,
+      "type": "calc",
+      "topic": "定积分分部积分",
+      "difficulty": 2,
+      "minutes": 6,
+      "stem": "求定积分：$\\displaystyle\\int_0^1xe^{2x}\\,dx$。",
+      "hint": null
+    },
+    {
+      "id": "d5q10",
+      "day": 5,
+      "type": "solution",
+      "topic": "两曲线围成图形的面积与旋转体",
+      "difficulty": 2,
+      "minutes": 12,
+      "stem": "设平面图形 $D$ 由曲线 $y=x^2$ 与直线 $y=2x$ 围成。\n（1）求 $D$ 的面积；\n（2）求 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积。",
+      "hint": null
+    },
+    {
+      "id": "d6q1",
+      "day": 6,
+      "type": "choice",
+      "topic": "微分方程的阶与次数",
+      "difficulty": 2,
+      "minutes": 2,
+      "stem": "微分方程 $(y'')^3+x(y')^5+y=0$ 的阶数与次数分别为（　）。",
+      "options": [
+        "2阶3次",
+        "2阶5次",
+        "3阶2次",
+        "5阶2次"
+      ],
+      "answer": 0,
+      "hint": null
+    },
+    {
+      "id": "d6q2",
+      "day": 6,
+      "type": "choice",
+      "topic": "可分离变量方程",
+      "difficulty": 1,
+      "minutes": 2,
+      "stem": "微分方程 $y'+2xy=0$ 的通解为（　）。",
+      "options": [
+        "$y=Ce^{-x^2}$",
+        "$y=Ce^{x^2}$",
+        "$y=Ce^{-2x}$",
+        "$y=Ce^{2x}$"
+      ],
+      "answer": 0,
+      "hint": null
+    },
+    {
+      "id": "d6q3",
+      "day": 6,
+      "type": "choice",
+      "topic": "一阶线性非齐次方程",
+      "difficulty": 2,
+      "minutes": 2,
+      "stem": "下列函数中，是方程 $y'+2xy=2x$ 的解的是（　）。",
+      "options": [
+        "$y=1$",
+        "$y=x$",
+        "$y=e^{-x^2}$",
+        "$y=1+x^2$"
+      ],
+      "answer": 0,
+      "hint": null
+    },
+    {
+      "id": "d6q4",
+      "day": 6,
+      "type": "fill",
+      "topic": "一阶线性方程的初值",
+      "difficulty": 3,
+      "minutes": 3,
+      "stem": "微分方程 $y'+2xy=2x$ 满足 $y(0)=2$ 的解在 $x=1$ 处的值为____。",
+      "accept": [
+        "1+e^-1",
+        "1+e^(-1)",
+        "1+1/e",
+        "1+e^{-1}",
+        "(e+1)/e",
+        "1+e⁻¹"
+      ],
+      "hint": null
+    },
+    {
+      "id": "d6q5",
+      "day": 6,
+      "type": "fill",
+      "topic": "变量分离与初值",
+      "difficulty": 2,
+      "minutes": 3,
+      "stem": "微分方程 $\\dfrac{dy}{dx}=\\dfrac{2xy}{1+x^2}$ 满足 $y(0)=1$ 的特解在 $x=1$ 处的值为____。",
+      "accept": [
+        "2"
+      ],
+      "hint": null
+    },
+    {
+      "id": "d6q6",
+      "day": 6,
+      "type": "fill",
+      "topic": "指数型可分离方程",
+      "difficulty": 2,
+      "minutes": 3,
+      "stem": "微分方程 $y'=e^{x-y}$ 满足 $y(0)=0$ 的特解为____。",
+      "accept": [
+        "y=x",
+        "x"
+      ],
+      "hint": null
+    },
+    {
+      "id": "d6q7",
+      "day": 6,
+      "type": "calc",
+      "topic": "一阶线性非齐次方程",
+      "difficulty": 2,
+      "minutes": 6,
+      "stem": "求微分方程 $y'-\\dfrac2x y=x^3\\ (x>0)$ 的通解。",
+      "hint": null
+    },
+    {
+      "id": "d6q8",
+      "day": 6,
+      "type": "calc",
+      "topic": "齐次方程初值问题",
+      "difficulty": 3,
+      "minutes": 6,
+      "stem": "求初值问题 $\\begin{cases}y'=\\dfrac{x+y}{x},\\\\ y(1)=2\\end{cases}$ 的特解。",
+      "hint": null
+    },
+    {
+      "id": "d6q9",
+      "day": 6,
+      "type": "calc",
+      "topic": "由切线斜率建立微分方程",
+      "difficulty": 3,
+      "minutes": 6,
+      "stem": "设曲线 $y=y(x)$ 过原点，且其上任一点 $(x,y)$ 处的切线斜率为 $x+y$。求该曲线的方程。",
+      "hint": null
+    },
+    {
+      "id": "d6q10",
+      "day": 6,
+      "type": "solution",
+      "topic": "绕 $y$ 轴的旋转体体积",
+      "difficulty": 3,
+      "minutes": 12,
+      "stem": "设平面图形 $D$ 由曲线 $y=\\sqrt{x}$、直线 $x=4$ 与 $x$ 轴围成。\n（1）求 $D$ 的面积；\n（2）求 $D$ 绕 $y$ 轴旋转一周所得旋转体的体积。",
+      "hint": null
+    },
+    {
+      "id": "d7q1",
+      "day": 7,
+      "type": "choice",
+      "topic": "函数连续与参数",
+      "difficulty": 1,
+      "minutes": 2,
+      "stem": "设 $f(x)=\\begin{cases}\\dfrac{\\ln(1+x)}x,&x\\ne0,\\\\ a,&x=0,\\end{cases}$ 在 $x=0$ 处连续，则 $a=$（　）。",
+      "options": [
+        "$0$",
+        "$1$",
+        "$e$",
+        "不存在"
+      ],
+      "answer": 1,
+      "hint": null
+    },
+    {
+      "id": "d7q2",
+      "day": 7,
+      "type": "choice",
+      "topic": "定积分比较大小",
+      "difficulty": 3,
+      "minutes": 2,
+      "stem": "设 $I=\\displaystyle\\int_0^1e^{-x}\\,dx$，$J=\\displaystyle\\int_0^1e^{-x^2}\\,dx$，$K=\\displaystyle\\int_0^1e^{-x^3}\\,dx$，则（　）。",
+      "options": [
+        "$I<J<K$",
+        "$I<K<J$",
+        "$J<I<K$",
+        "$K<J<I$"
+      ],
+      "answer": 0,
+      "hint": null
+    },
+    {
+      "id": "d7q3",
+      "day": 7,
+      "type": "choice",
+      "topic": "法线方程",
+      "difficulty": 2,
+      "minutes": 2,
+      "stem": "曲线 $y=x^3-3x+1$ 在点 $(0,1)$ 处的法线方程为（　）。",
+      "options": [
+        "$y=3x+1$",
+        "$y=\\dfrac13x+1$",
+        "$y=-\\dfrac13x+1$",
+        "$y=-3x+1$"
+      ],
+      "answer": 1,
+      "hint": null
+    },
+    {
+      "id": "d7q4",
+      "day": 7,
+      "type": "fill",
+      "topic": "泰勒公式求极限",
+      "difficulty": 2,
+      "minutes": 3,
+      "stem": "$\\displaystyle\\lim_{x\\to0}\\frac{e^x-1-x}{x^2}=$____。",
+      "accept": [
+        "1/2",
+        "0.5"
+      ],
+      "hint": null
+    },
+    {
+      "id": "d7q5",
+      "day": 7,
+      "type": "fill",
+      "topic": "变限积分求导",
+      "difficulty": 2,
+      "minutes": 3,
+      "stem": "设 $F(x)=\\displaystyle\\int_0^{x^2}\\ln(1+t)\\,dt$，则 $F'(1)=$____。",
+      "accept": [
+        "2ln2",
+        "2ln(2)",
+        "2*ln2",
+        "ln4"
+      ],
+      "hint": null
+    },
+    {
+      "id": "d7q6",
+      "day": 7,
+      "type": "fill",
+      "topic": "一阶线性方程与初值",
+      "difficulty": 3,
+      "minutes": 3,
+      "stem": "设函数 $y=y(x)$ 满足 $y'+y=e^{-x}$，且 $y(0)=2$，则 $y(1)=$____。",
+      "accept": [
+        "3/e",
+        "3e^-1",
+        "3e^(-1)",
+        "3*e^-1",
+        "3e^{-1}",
+        "3e⁻¹"
+      ],
+      "hint": null
+    },
+    {
+      "id": "d7q7",
+      "day": 7,
+      "type": "calc",
+      "topic": "定积分分部积分",
+      "difficulty": 2,
+      "minutes": 6,
+      "stem": "求定积分：$\\displaystyle\\int_0^{\\pi/2}x\\sin x\\,dx$。",
+      "hint": null
+    },
+    {
+      "id": "d7q8",
+      "day": 7,
+      "type": "calc",
+      "topic": "根式换元求定积分",
+      "difficulty": 3,
+      "minutes": 6,
+      "stem": "求定积分：$\\displaystyle\\int_0^1e^{\\sqrt{x}}\\,dx$。",
+      "hint": null
+    },
+    {
+      "id": "d7q9",
+      "day": 7,
+      "type": "calc",
+      "topic": "一阶线性方程的通解",
+      "difficulty": 2,
+      "minutes": 6,
+      "stem": "求微分方程 $y'-\\dfrac1x y=x^2\\ (x>0)$ 的通解。",
+      "hint": null
+    },
+    {
+      "id": "d7q10",
+      "day": 7,
+      "type": "solution",
+      "topic": "围成图形的面积与绕轴体积",
+      "difficulty": 3,
+      "minutes": 12,
+      "stem": "设平面图形 $D$ 由曲线 $y=x^2$ 与 $y=\\sqrt{x}$ 围成。\n（1）求 $D$ 的面积；\n（2）求 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积。",
+      "hint": null
+    }
+  ]
+}
