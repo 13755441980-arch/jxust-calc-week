@@ -1,0 +1,75 @@
+{
+  "name": "gaoshu-yi-zhou",
+  "productName": "高数一周",
+  "version": "1.1.0",
+  "private": true,
+  "description": "高数一周：江西理工大学高等数学（一）第一学期七日训练计划桌面版",
+  "author": "高数一周",
+  "license": "UNLICENSED",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "desktop": "electron desktop/main.cjs",
+    "dist:win": "electron-builder --win --x64",
+    "test:desktop": "node --no-deprecation scripts/desktop-smoke.cjs \"dist/win-unpacked/GaoshuYiZhou.exe\" --packaged"
+  },
+  "devDependencies": {
+    "electron": "43.3.0",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.56.1"
+  },
+  "build": {
+    "appId": "cn.jxust.gaoshuyizhou",
+    "productName": "高数一周",
+    "copyright": "Copyright © 2026 高数一周",
+    "asar": true,
+    "compression": "maximum",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "desktop/main.cjs",
+      "index.html",
+      "app.js",
+      "styles.css",
+      "sw.js",
+      "manifest.webmanifest",
+      "data/questions.js",
+      "icons/icon-192.png",
+      "icons/icon-512.png",
+      "icons/maskable-512.png",
+      "assets/paper-a-thumb.png",
+      "assets/paper-b-thumb.png",
+      "build/icon.ico",
+      "papers/gaoshu-A.pdf",
+      "papers/gaoshu-B.pdf",
+      "vendor/katex/**/*"
+    ],
+    "asarUnpack": [
+      "papers/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "executableName": "GaoshuYiZhou",
+      "artifactName": "GaoshuYiZhou-${version}-${arch}-${target}.${ext}",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "高数一周",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "GaoshuYiZhou-Setup-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "GaoshuYiZhou-Portable-${version}-${arch}.${ext}"
+    }
+  }
+}

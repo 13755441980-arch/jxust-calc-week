@@ -39,6 +39,29 @@
 3. 从主屏幕图标进入。首次在线打开会缓存应用外壳、公式字体、图标和两份原卷 PDF；之后断网也可继续刷题和打开已缓存的 PDF。
 4. 学习记录保存在这台手机的这个浏览器 / 主屏幕 App 内。清除 Safari 网站数据、换手机或卸载主屏幕 App 会丢失进度，目前没有云同步。
 
+## Windows 桌面版
+
+**下载：** [GitHub Releases](https://github.com/13755441980-arch/jxust-calc-week/releases/latest)
+
+桌面版 v1.1.0 提供两种 x64 安装包，功能与网页版相同，离线可用，无需登录：
+
+- **安装版** `GaoshuYiZhou-Setup-1.1.0-x64.exe`：双击后按向导安装，可选安装目录，并创建桌面与开始菜单快捷方式。
+- **便携版** `GaoshuYiZhou-Portable-1.1.0-x64.exe`：不需要安装，双击即可运行；启动时会临时解压，首次打开比安装版稍慢。
+
+桌面版的学习进度只保存在这台电脑的当前 Windows 用户下，与浏览器里的网页版进度**互相独立**。卸载不会同步或清空网页版记录；重新安装桌面版时可继续使用本机原来的记录。点击“打开原卷”会调用系统默认 PDF 查看器，因此电脑需要已安装能打开 PDF 的程序，或使用卡片上的“保存 PDF”。
+
+安装包目前**没有商业代码签名**，首次运行时 Windows SmartScreen 可能显示“Windows 已保护你的电脑”。确认下载来源是本项目后，可选择“更多信息 → 仍要运行”。
+
+开发构建与桌面端验证（需要 Node.js 与 Windows）：
+
+```powershell
+npm ci
+npm run dist:win
+npm run test:desktop
+```
+
+构建产物在 `dist/`。`test:desktop` 默认测试 `dist/win-unpacked/GaoshuYiZhou.exe`，会真实检查首页渲染、菜单、进度持久化、结业页原卷入口及 PDF 调用。
+
 ## 本地预览
 
 项目是纯静态站点，不需要 npm 安装或构建。Node.js 仅用于题库生成脚本和自动化测试。
@@ -85,12 +108,16 @@ jxust-calc-week/
 ├─ papers/                   公开原卷题目 A/B 的本地 PDF
 ├─ icons/                    桌面与 iOS / PWA 图标
 ├─ assets/previews/          真实浏览器测试截图
+├─ assets/desktop/           打包后桌面应用验证截图
+├─ desktop/main.cjs           Electron 主进程：窗口、中文菜单、外链与本机 PDF 入口
+├─ build/icon.ico             Windows 应用与安装程序图标
 ├─ vendor/katex/             KaTeX 本地样式、脚本、字体与 MIT 许可证
 └─ scripts/
    ├─ build-bank.mjs         题库校验与 questions.js 生成
    ├─ make_icons.py          应用图标生成
    ├─ make_thumbnails.py     原卷缩略图生成
-   └─ e2e-smoke.mjs          端到端与离线冒烟测试
+   ├─ e2e-smoke.mjs          网页端端到端与离线冒烟测试
+   └─ desktop-smoke.cjs      Electron 桌面端安装前 / 解包版验证
 ```
 
 题库生成只需 Node.js：

@@ -1,6 +1,13 @@
 # Local browser-test scratch files
 .edge-e2e-profile/
+.desktop-e2e-profile/
 scripts/e2e-console.log
 scripts/e2e-last-run.json
+scripts/desktop-e2e-last-run.json
 *.log
 .DS_Store
+
+# Desktop packaging
+node_modules/
+dist/
+*.blockmap
