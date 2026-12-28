@@ -1,5 +1,5 @@
 /* Offline shell for 高数一周. Bump VERSION when a deployed asset set changes. */
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.2.0';
 const CACHE = `calc-week-${VERSION}`;
 
 const PRECACHE = [

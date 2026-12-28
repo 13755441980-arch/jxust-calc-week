@@ -138,6 +138,10 @@ try {
   check('首页标题正确', (await evaluate(`document.title`)).includes('学习计划'), await evaluate(`document.title`));
   check('KaTeX/自定义公式未报错', await evaluate(`document.querySelectorAll('.math-error').length`) === 0);
   check('应用脚本与本地题库已加载', await evaluate(`typeof window.CalcWeek?.gradeFill === 'function' && window.CalcWeek.questions.length === 70`));
+  check('2026考情版：70题全部配有知识点与公式提示', await evaluate(`window.CalcWeek.questions.every(q => q.hint && q.hint.knowledge.trim().length > 0 && q.hint.formula.trim().length > 0)`));
+  const hintMathErrors = await evaluate(`(() => { const errors = []; window.CalcWeek.questions.forEach(q => { String(q.hint.formula).split('$').forEach((part, index) => { if (index % 2 === 1) { try { window.katex.renderToString(part, { throwOnError: true, strict: 'ignore', trust: false }); } catch (error) { errors.push(q.id + ': ' + error.message); } } }); }); return errors; })()`);
+  check('70题提示公式全部能被本地KaTeX渲染', hintMathErrors.length === 0, hintMathErrors.join(' | ').slice(0, 500));
+  check('2026题库已纳入定积分几何应用与综合预测题', await evaluate(`window.CalcWeek.days.length === 7 && window.CalcWeek.days[5].title.includes('几何应用') && window.CalcWeek.days[6].title.includes('综合') && window.CalcWeek.questions.filter(q => q.day === 6 && (q.topic.includes('弧长') || q.topic.includes('旋转体体积'))).length >= 3 && window.CalcWeek.questions.find(q => q.id === 'd7q1').topic.includes('分段')`));
   check('初始已答/待攻克统计为0', await evaluate(`document.querySelectorAll('.metric strong')[0].textContent.trim()`) === '0 / 70 题');
   check('桌面首页无横向溢出', await evaluate(`document.documentElement.scrollWidth <= window.innerWidth + 1`));
   await screenshot('01-home-desktop', true);
@@ -150,9 +154,17 @@ try {
 
   await goHash('#/day/1', '.day-page');
   check('Day 1 显示10题、4大题型', await evaluate(`document.querySelectorAll('.question-row').length === 10 && document.querySelectorAll('.question-group').length === 4`));
-  check('Day 1 显示可看提示与45分钟', await evaluate(`document.querySelector('.tip-strip').textContent.includes('可以看提示') && document.querySelector('.day-banner-meta').textContent.includes('45 分钟')`));
+  check('Day 1 显示每题都有提示与45分钟', await evaluate(`document.querySelector('.tip-strip').textContent.includes('10 题都有提示') && document.querySelector('.day-banner-meta').textContent.includes('每题可点提示') && document.querySelector('.day-banner-meta').textContent.includes('45 分钟')`));
   check('Day页KaTeX无错误', await evaluate(`document.querySelectorAll('.math-error').length === 0`));
   await screenshot('03-day1-desktop', true);
+
+  const crawlFailures = [];
+  for (const item of await evaluate(`window.CalcWeek.questions.map(q => ({ id: q.id, day: q.day }))`)) {
+    await goHash(`#/day/${item.day}/q/${item.id}`, '.question-card');
+    const info = await evaluate(`({ errors: document.querySelectorAll('.math-error').length, hintReady: Boolean(document.querySelector('#showHintBtn') || document.querySelector('.hint-box')), overflow: document.documentElement.scrollWidth > window.innerWidth + 1 })`);
+    if (info.errors || !info.hintReady || info.overflow) crawlFailures.push(item.id + ': ' + JSON.stringify(info));
+  }
+  check('70题逐题打开均无公式错误、横向溢出且提示入口可用', crawlFailures.length === 0, crawlFailures.join(' | ').slice(0, 800));
 
   const q1 = await question('d1q1');
   await goHash('#/day/1/q/d1q1', '.question-card');
@@ -241,7 +253,29 @@ try {
   check('Day1提示按需展开并记住，公式正常', saved.hintUsed.d1q2 === true && await evaluate(`document.querySelectorAll('.hint-box .math-error').length === 0 && document.querySelector('.hint-box').textContent.includes('只给方向与公式')`));
   await screenshot('08-hint-open', true);
   await goHash('#/day/4/q/d4q1', '.question-card');
-  check('Day4起不提供提示按钮', await evaluate(`document.querySelector('#showHintBtn') === null`));
+  check('Day 4 同样提供提示按钮', await evaluate(`document.querySelector('#showHintBtn')?.textContent.includes('用一点提示') === true`));
+  await click('#showHintBtn');
+  await waitFor(`document.querySelector('.hint-box')`);
+  check('Day 4 提示展开后包含知识点与渲染后的公式', await evaluate(`document.querySelector('.hint-box .hint-knowledge').textContent.length > 8 && document.querySelectorAll('.hint-box .katex').length > 0 && document.querySelectorAll('.hint-box .math-error').length === 0`));
+  await screenshot('08b-day4-hint-open', true);
+  await goHash('#/day/7/q/d7q7', '.question-card');
+  check('Day 7 综合新题可显示且可点提示', await evaluate(`document.querySelectorAll('.math-error').length === 0 && document.querySelector('#showHintBtn') !== null && document.querySelector('.question-title').textContent.includes('变上限')`));
+  await click('#showHintBtn');
+  await waitFor(`document.querySelector('.hint-box')`);
+  check('Day 7 综合新题提示文字与公式全部正常渲染', await evaluate(`document.querySelectorAll('.hint-box .math-error').length === 0 && document.querySelectorAll('.hint-box .hint-knowledge .katex').length > 0 && document.querySelectorAll('.hint-box .hint-formula .katex').length > 0 && !document.querySelector('.hint-box').textContent.includes('$')`));
+  await screenshot('08c-day7-hint-open', true);
+  await goHash('#/day/6', '.day-page');
+  check('Day 6 已改为定积分几何应用且无旧微分方程题', await evaluate(`document.querySelector('.day-banner h1').textContent.includes('几何应用') && document.querySelector('.day-page').textContent.includes('弧长') && !document.querySelector('.day-page').textContent.includes('微分方程')`));
+  await screenshot('14-day6-desktop', true);
+
+  await setViewport(390, 844, true);
+  await goHash('#/day/6/q/d6q10', '.question-card');
+  await evaluate(`document.fonts.ready.then(() => true)`);
+  await click('#showHintBtn');
+  await waitFor(`document.querySelector('.hint-box')`);
+  check('手机端 Day 6 心形线综合题与提示公式不溢出', await evaluate(`document.documentElement.scrollWidth <= window.innerWidth + 1 && document.querySelectorAll('.math-error').length === 0 && document.querySelectorAll('.hint-box .katex').length >= 2`));
+  await screenshot('15-day6-solution-mobile', true);
+  await setViewport(1440, 1100);
 
   await goHash('#/final', '.final-page');
   check('初始结业体验锁定且不渲染原卷卡', await evaluate(`document.querySelector('.locked-panel') !== null && document.querySelectorAll('.paper-card').length === 0`));

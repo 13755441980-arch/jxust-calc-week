@@ -3,7 +3,7 @@
   'use strict';
 
   const DATA = window.QUIZ_DATA;
-  const QUIZ_TITLE = '一个星期速刷江理高数';
+  const QUIZ_TITLE = '2026考情版 · 一个星期速刷江理高数';
   const STORAGE_KEY = 'jxust-calc-week:progress:v1';
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -384,13 +384,13 @@
         '<div class="metric"><span class="metric-icon">' + ICONS.pen + '</span><div class="metric-copy"><span>已经动笔</span><strong>' + stats.answered + '<small> / 70 题</small></strong></div></div>' +
       '</section>' +
       '<section class="roadmap" aria-labelledby="roadmapTitle">' +
-        '<header class="section-head"><div><p class="section-kicker">YOUR 7-DAY ROUTE</p><h2 id="roadmapTitle">七日路线图</h2></div><p>从极限到微分方程，每天三选、三填、三计算、一解答。按顺序走最稳，也可以直接点开任意一天。</p></header>' +
+        '<header class="section-head"><div><p class="section-kicker">YOUR 7-DAY ROUTE</p><h2 id="roadmapTitle">七日路线图</h2></div><p>2026 考情版：从极限、导数到积分与几何应用，每天三选、三填、三计算、一解答，每题都有可点提示。</p></header>' +
         '<div class="day-grid">' + dayCards + '</div>' +
       '</section>' +
       '<section aria-label="学习方式">' +
         '<div class="method-grid">' +
-          '<div class="method-card"><span class="method-icon">' + ICONS.layers + '</span><div><strong>练原创变式，不照抄原卷</strong><p>题型规律参考公开 A/B 卷，题目重新编写；原卷留到结业时完整自测。</p></div></div>' +
-          '<div class="method-card"><span class="method-icon">' + ICONS.bulb + '</span><div><strong>前三天可看提示，之后收起</strong><p>提示只给知识点与公式。第 4 天起独立作答，卡住的位置由错题本接住。</p></div></div>' +
+          '<div class="method-card"><span class="method-icon">' + ICONS.layers + '</span><div><strong>按 2026 考情练原创变式</strong><p>结合老师划定重点与新核验的 9A、15A/B：积分、导数、中值证明、面积、体积、弧长重点练。</p></div></div>' +
+          '<div class="method-card"><span class="method-icon">' + ICONS.bulb + '</span><div><strong>每天每题都有提示</strong><p>卡住时点“一点提示”：只给知识点和公式方向，不替你作答。看完提示仍按真实情况自评。</p></div></div>' +
           '<div class="method-card"><span class="method-icon">' + ICONS.shield + '</span><div><strong>不直接给答案，诚实自评</strong><p>选择、填空当场判定但不显示正确选项；计算、解答由你记录是否独立做出。</p></div></div>' +
         '</div>' +
       '</section>' +
@@ -406,10 +406,8 @@
     const overall = overallStats();
     const nextId = stats.next ? stats.next.id : null;
     const percent = Math.round(stats.answered / stats.list.length * 100);
-    const hasHints = day.day <= 3;
-    const tip = hasHints
-      ? '<div class="tip-strip"><span class="tip-strip-icon" aria-hidden="true">?</span><div><strong>今天可以看提示</strong><p>卡住时点“给我一点提示”：只给知识点和公式，不替你作答。看完提示仍按真实情况自评。</p></div></div>'
-      : '<div class="tip-strip no-hint"><span class="tip-strip-icon" aria-hidden="true">!</span><div><strong>从今天起，收起提示</strong><p>先独立思考，把完整过程写下来。没做出来就诚实标记，它会进入错题本等你回头攻克。</p></div></div>';
+    const tipCount = stats.list.filter(q => q.hint).length;
+    const tip = '<div class="tip-strip"><span class="tip-strip-icon" aria-hidden="true">?</span><div><strong>今天 ' + tipCount + ' 题都有提示</strong><p>每一题都可以点“给我一点提示”：只给知识点与公式方向，不替你作答。看完提示仍按真实情况自评。</p></div></div>';
     const groups = TYPE_ORDER.map((type, groupIndex) => {
       const list = stats.list.filter(q => q.type === type);
       const meta = TYPE_META[type];
@@ -451,7 +449,7 @@
         '<h1>' + escapeHtml(day.title) + '</h1><p class="day-banner-kicker">「' + escapeHtml(day.kicker) + '」</p>' +
         '<p class="day-banner-intro">' + escapeHtml(day.intro) + '</p>' +
         '<div class="day-tags" aria-label="今日考点">' + day.points.map(point => '<span>' + escapeHtml(point) + '</span>').join('') + '</div>' +
-        '<div class="day-banner-meta"><span>' + ICONS.list + '10 道原创变式</span><span>' + ICONS.clock + '建议 ' + typeMinutes(stats.list) + ' 分钟</span><span>' + ICONS.shield + (hasHints ? '今日可有提示' : '今日独立作答') + '</span></div>' +
+        '<div class="day-banner-meta"><span>' + ICONS.list + '10 道原创变式</span><span>' + ICONS.clock + '建议 ' + typeMinutes(stats.list) + ' 分钟</span><span>' + ICONS.shield + '每题可点提示</span></div>' +
         '<div class="day-progress"><span class="day-progress-label"><strong>' + stats.answered + '</strong><span>/ 10 已完成</span></span><span class="meter" aria-hidden="true"><span style="width:' + percent + '%"></span></span><span class="day-progress-label"><span>已拿下 <strong>' + stats.mastered + '</strong></span></span></div>' +
       '</header>' +
       tip +
@@ -464,9 +462,9 @@
   // ---------- One-question session ----------
 
   function renderHintArea(q) {
-    if (q.day > 3 || !q.hint) return '';
+    if (!q.hint) return '';
     if (state.hintUsed[q.id]) {
-      return '<div class="hint-box" role="note"><div class="hint-head">' + ICONS.bulb + '一点提示 · 只给方向与公式</div><p class="hint-knowledge">' + escapeHtml(q.hint.knowledge) + '</p><div class="hint-formula">' + renderRich(q.hint.formula) + '</div></div>';
+      return '<div class="hint-box" role="note"><div class="hint-head">' + ICONS.bulb + '一点提示 · 只给方向与公式</div><p class="hint-knowledge">' + renderRich(q.hint.knowledge) + '</p><div class="hint-formula">' + renderRich(q.hint.formula) + '</div></div>';
     }
     if (isAnswered(q.id) && ui.retryId !== q.id) return '';
     return '<div class="hint-trigger-row"><button class="button ghost small" id="showHintBtn" type="button">' + ICONS.bulb + '用一点提示（不直接给答案）</button></div>';
@@ -506,12 +504,11 @@
       };
     }
     if (result === 'assisted') {
-      const hintText = q.day <= 3 ? '看过提示或公式后才走通' : '想了很久，或回看例题、方法后才完成';
       return {
         kind: 'is-partial',
         icon: ICONS.refresh,
         title: '做出来了，就是进展。',
-        text: '自评记录为“' + hintText + '”，已进入错题本标为「需巩固」。过一天遮住辅助，再独立做一遍；能独立完成就会转入“已拿下”。'
+        text: '自评记录为“看过提示或公式后才走通”，已进入错题本标为「需巩固」。过一天遮住辅助，再独立做一遍；能独立完成就会转入“已拿下”。'
       };
     }
     return {
@@ -591,7 +588,7 @@
       (!isOpen ? '<div class="answer-actions"><button class="button primary large" id="finishDraftBtn" type="button">' + (draft ? '写好了，开始自评' : '我已尝试，开始自评') + '<span class="arrow" aria-hidden="true">→</span></button></div>' : '') +
       (isOpen ? '<div class="self-eval"><p class="self-eval-title">回头对照时，这题更像哪一种？</p><p class="self-eval-desc">按真实情况选，不追求好看。选择“独立做出”转为已拿下；其余结果会进入错题本，之后重做可以更新。</p><div class="self-options">' +
         '<button class="self-option" type="button" data-eval="independent"><span class="self-option-icon" aria-hidden="true">✓</span><span><strong>独立做出</strong><small>没有看提示或例题，自己完成</small></span></button>' +
-        '<button class="self-option" type="button" data-eval="assisted"><span class="self-option-icon" aria-hidden="true">↻</span><span><strong>' + (q.day <= 3 ? '看提示后做出' : '卡住后做出') + '</strong><small>' + (q.day <= 3 ? '看过提示或公式才走通' : '回看方法或例题后才完成') + '</small></span></button>' +
+        '<button class="self-option" type="button" data-eval="assisted"><span class="self-option-icon" aria-hidden="true">↻</span><span><strong>看提示后做出</strong><small>看过提示、公式，或回看方法/例题后才走通</small></span></button>' +
         '<button class="self-option" type="button" data-eval="unsolved"><span class="self-option-icon" aria-hidden="true">…</span><span><strong>还没做出来</strong><small>先标记，改天再来独立攻克</small></span></button>' +
       '</div></div>' : '') +
     '</div>';
@@ -644,7 +641,7 @@
     const record = recordOf(q.id);
     if (!record) return '';
     if (record.lastResult === 'wrong') return '待订正 · 再想一次';
-    if (record.lastResult === 'assisted') return q.day <= 3 ? '需巩固 · 提示后做出' : '需巩固 · 卡住后做出';
+    if (record.lastResult === 'assisted') return '需巩固 · 提示后做出';
     if (record.lastResult === 'unsolved') return '待攻克 · 尚未做出';
     if (record.lastResult === 'independent') return '已独立做出';
     return '已订正正确';
@@ -698,12 +695,12 @@
         '<div class="paper-rule"><span>STEP 02</span><strong>再核对，找差距</strong><p>原卷只提供题目。做完后再和同学讨论、请老师答疑，或回到错题本补对应题型。</p></div>' +
         '<div class="paper-rule"><span>STEP 03</span><strong>最后回看主线</strong><p>把卡住的题对应到七天题单，遮住笔记重做。原卷是用来体检的，不是用来背的。</p></div>' +
       '</div>';
-      body = '<div class="paper-intro"><div><p class="section-kicker">THE ORIGINAL PAPERS</p><h2>选一套原卷，完整走一遍</h2></div><p>两套均来自公开的江西理工大学高等数学（一）第一学期期终试卷。只提供题目卷，不含答案或解析。</p></div>' +
+      body = '<div class="paper-intro"><div><p class="section-kicker">THE ORIGINAL PAPERS</p><h2>选一套旧版原卷，检查基础</h2></div><p>两套早期公开样卷保留作基础自测；旧版四大题，只提供题目卷，不含答案或解析。新版主线已按 2026 考情重排。</p></div>' +
         '<div class="paper-grid">' +
           '<article class="paper-card"><a class="paper-thumb-wrap" href="papers/gaoshu-A.pdf" target="_blank" rel="noopener" aria-label="打开高等数学（一）期终 A 卷原卷 PDF"><img class="paper-thumb" src="assets/paper-a-thumb.png" alt="高等数学（一）期终考试 A 卷第一页"><span class="paper-tag">A 卷</span></a><div class="paper-copy"><small>GAOSHU · PAPER A</small><h3>高等数学（一）期终 A 卷</h3><p>正考 · 闭卷 · 四大题<br>选择 30 分 + 填空 30 分 + 计算 30 分 + 解答 10 分</p><div class="paper-actions"><a class="button primary small" href="papers/gaoshu-A.pdf" target="_blank" rel="noopener">打开原卷 ' + ICONS.arrowUpRight + '</a><a class="button ghost small" href="papers/gaoshu-A.pdf" download>保存 PDF</a></div></div></article>' +
           '<article class="paper-card"><a class="paper-thumb-wrap" href="papers/gaoshu-B.pdf" target="_blank" rel="noopener" aria-label="打开高等数学（一）期终 B 卷原卷 PDF"><img class="paper-thumb" src="assets/paper-b-thumb.png" alt="高等数学（一）期终考试 B 卷第一页"><span class="paper-tag">B 卷</span></a><div class="paper-copy"><small>GAOSHU · PAPER B</small><h3>高等数学（一）期终 B 卷</h3><p>正考 · 闭卷 · 四大题<br>与 A 卷同次考试的不同变式，适合用来做二次体检</p><div class="paper-actions"><a class="button primary small" href="papers/gaoshu-B.pdf" target="_blank" rel="noopener">打开原卷 ' + ICONS.arrowUpRight + '</a><a class="button ghost small" href="papers/gaoshu-B.pdf" download>保存 PDF</a></div></div></article>' +
         '</div>' + rules +
-        '<div class="honest-note">' + ICONS.info + '<span><strong>使用前说明：</strong>公开原卷由学校官网公开资料渠道整理，仅题目卷，未附参考答案。两份卷子属同一次考试，大量题目同模换数，适合熟悉卷面与题型，不代表下一次命题。训练题均为独立编写的原创变式。</span></div>';
+        '<div class="honest-note">' + ICONS.info + '<span><strong>使用前说明：</strong>这两份是早期公开旧版 A/B 卷，同属一次考试，适合检查基础计算，不代表 2026 新卷面式。新版主线按老师重点与 9A、15A/B 方向编写，均为独立原创变式。</span></div>';
     }
     return '<section class="final-page">' +
       '<header class="final-hero ' + (unlocked ? 'unlocked' : '') + '"><div><p class="eyebrow"><span class="eyebrow-dot"></span>GRADUATION CHECK · 结业体验</p><h1>' + (unlocked ? '七天主线走通了。<br>现在，独立做一遍。' : '先走完七天，<br>再去碰原卷。') + '</h1><p>' + (unlocked ? '原创变式练的是手感，原卷检验的是你能不能在没有提示的情况下，把会做的题稳稳拿下来。' : '为什么现在不解锁？因为直接写原卷容易变成“看一题、会一题”。先把题型一个个练熟，再用整套卷子检验。') + '</p></div><div class="final-progress"><strong>' + stats.completedDays + '<small> / 7 天</small></strong><span>' + (unlocked ? '主线已完成，原卷已解锁' : '每天 10 题全部动手作答后完成') + '</span><div class="final-dots" aria-label="各天完成情况">' + dots + '</div></div></header>' +
@@ -1007,6 +1004,7 @@
     normalizeAnswer,
     gradeFill,
     questions,
+    days,
     storageKey: STORAGE_KEY
   });
 

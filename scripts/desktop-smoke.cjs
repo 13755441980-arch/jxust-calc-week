@@ -52,12 +52,13 @@ async function launch() {
     resources: process.resourcesPath
   }));
   check('桌面程序启动并显示学习计划', page.url().startsWith('file:') && page.url().endsWith('#/home'), page.url());
-  check('版本为 1.1.0', info.version === '1.1.0', info.version);
+  check('版本为 1.2.0', info.version === '1.2.0', info.version);
   if (expectPackaged) check('运行的是打包后的程序', info.packaged === true, JSON.stringify(info));
   check('应用名称正确', info.name === '高数一周', info.name);
   check('本地样式和字体正常加载', await page.evaluate(() => getComputedStyle(document.body).fontFamily.includes('Noto') || getComputedStyle(document.body).fontFamily.length > 5));
   check('七日路线完整', await page.evaluate(() => document.querySelectorAll('.day-card').length === 7));
   check('70 道题与模块 API 可用', await page.evaluate(() => window.CalcWeek?.questions.length === 70 && typeof window.CalcWeek.gradeFill === 'function'));
+  check('70 道题每天都带知识点与公式提示', await page.evaluate(() => window.CalcWeek.questions.every(q => q.hint && q.hint.knowledge.trim().length > 0 && q.hint.formula.trim().length > 0)));
   check('首页无公式渲染错误', await page.evaluate(() => document.querySelectorAll('.math-error').length === 0));
   check('主进程中文菜单可用', (await app.evaluate(({ Menu }) => Menu.getApplicationMenu().items.map(i => i.label).join(','))) === '学习,编辑,视图,帮助');
   await page.screenshot({ path: path.join(previewDir, '01-installed-home.png') });
@@ -69,6 +70,10 @@ async function launch() {
   await page.waitForSelector('.question-card');
   const mathInfo = await page.evaluate(() => ({ errors: document.querySelectorAll('.math-error').length, katex: document.querySelectorAll('.katex').length, fonts: Array.from(document.fonts).filter(f => f.family.includes('KaTeX') && f.status === 'loaded').length }));
   check('题目公式由本地 KaTeX 渲染', mathInfo.errors === 0 && mathInfo.katex > 0, JSON.stringify(mathInfo));
+  await page.waitForSelector('#showHintBtn');
+  await page.locator('#showHintBtn').click();
+  await page.waitForSelector('.hint-box');
+  check('提示按需展开且公式正常', await page.evaluate(() => document.querySelectorAll('.hint-box .math-error').length === 0 && document.querySelectorAll('.hint-box .katex').length > 0));
   await page.locator(`.choice[data-choice="${(q1.answer + 1) % 4}"]`).click();
   await page.locator('#submitChoice').click();
   await page.waitForSelector('.feedback.is-wrong');

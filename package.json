@@ -1,9 +1,9 @@
 {
   "name": "gaoshu-yi-zhou",
   "productName": "高数一周",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
-  "description": "高数一周：江西理工大学高等数学（一）第一学期七日训练计划桌面版",
+  "description": "高数一周2026考情版：每天每题带知识点与公式提示的江西理工大学高等数学（一）七日训练计划桌面版",
   "author": "高数一周",
   "license": "UNLICENSED",
   "main": "desktop/main.cjs",
